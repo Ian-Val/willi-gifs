@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Willi GIFs</title>
+<meta name="description" content="Ten looping GIFs of Willi the Warrior, each with its own link.">
+<style>
+:root{color-scheme:light;--navy:#002D72;--blue:#034BA6;--tint:#EEF2FA}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;color-scheme:light;background:var(--tint);color:var(--navy);font:17px/1.4 Helvetica,Arial,sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:auto;padding:40px 20px 64px}
+h1{font-size:clamp(32px,6vw,48px);line-height:1.05;margin:0 0 32px}
+#all{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px}
+@media(max-width:1000px){#all{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
+.c{background:#fff;border-radius:20px;padding:16px;display:flex;flex-direction:column}
+.c a{color:inherit;text-decoration:none;border-radius:12px}
+.c img{display:block;width:100%;height:230px;object-fit:contain}
+.c div{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px}
+b{line-height:1.2}
+button{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:44px;min-width:44px;border:0;border-radius:22px;background:var(--tint);color:var(--navy);font:700 16px Helvetica,Arial,sans-serif;cursor:pointer;text-decoration:none;flex:none}
+button:hover{background:#dde6f6}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#link{position:fixed;left:16px;right:16px;bottom:16px;margin:auto;max-width:620px;height:48px;padding:0 16px;border:2px solid var(--blue);border-radius:14px;font-size:16px;color:var(--navy);background:#fff}
+#link[hidden]{display:none}
+</style></head><body>
+<main><h1>Willi GIFs</h1><div id="all"></div></main>
+<input id="link" readonly hidden aria-label="Link to copy">
+<script>
+{
+const BASE=new URL('.',location.href.split('#')[0]).href;   // every GIF sits beside this page
+const G=[['shield-idle','Shield idle'],['wave','Wave'],['walk','Walk'],['clapping','Clapping'],['happy','Happy'],['rallying','Rallying'],['breakdance-freeze','Breakdance freeze'],['butterfly-twirl','Butterfly twirl'],['hip-hop','Hip hop'],['flair','Flair']];
+const $=i=>document.getElementById(i);
+const LINK='<svg viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7.500.5l3-3a5 5 0 0 0-7-7l-1.500 1.500M14 10a5 5 0 0 0-7.500-.5l-3 3a5 5 0 0 0 7 7l1.500-1.500"/></svg>',DONE='<svg viewBox="0 0 24 24"><path d="M5 13l5 5L19 7"/></svg>';
+$('all').innerHTML=G.map(([k,n])=>`<div class="c"><a href="${k}.gif"><img src="${k}.gif" alt="Willi, ${n}"></a><div><b>${n}</b><button data-k="${k}" aria-label="Copy link to ${n}" title="Copy link">${LINK}</button></div></div>`).join('');
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const url=BASE+b.dataset.k+'.gif';
+  try{await navigator.clipboard.writeText(url);b.innerHTML=DONE;$('link').hidden=true;setTimeout(()=>b.innerHTML=LINK,1500)}
+  catch{const l=$('link');l.hidden=false;l.value=url;l.focus();l.select()}
+});
+}
+</script></body></html>
