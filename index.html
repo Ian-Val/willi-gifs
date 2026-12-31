@@ -41,10 +41,10 @@ const LINK='<svg viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7.500.5l3-3a5 5 0
 const GET='<svg viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>';
 const GV='?v=5';   // raise the number when GIFs change, so browsers load the new ones
 $('all').innerHTML=G.map(([k,n])=>`<div class="c"><a href="${k}.gif${GV}"><img src="${k}.gif${GV}" alt="Willi, ${n}"></a><b>${n}</b><div><a class="get" href="${k}.gif${GV}" download="willi-${k}.gif" aria-label="Download ${n}">${GET}Download</a><button data-k="${k}" aria-label="Copy link to ${n}" title="Copy link">${LINK}</button></div></div>`).join('');
-const REACTIONS=['Thank you','No problem','Happy holidays','Congrats','Welcome','Good luck','On my way','Got it','See you soon','Go Warriors','You got this','Let me check','Congrats grad'];
+const REACTIONS=['Happy new year','Thank you','No problem','Happy holidays','Congrats','Welcome','Good luck','On my way','Got it','See you soon','Go Warriors','You got this','Let me check','Congrats grad'];
 const SPORTS=['Baseball','Softball','Basketball','Volleyball','Soccer','Field hockey','Lacrosse','Flag football','Golf','Swimming','Cross country','Indoor track','Outdoor track'];
 const words=(id,dir,pre,v,list)=>$(id).innerHTML=list.map(n=>{const k=n.toLowerCase().replace(/ /g,'-'),F=`${dir}/willi-${k}.png?v=${v}`;return `<div class="c"><a href="${F}"><img loading="lazy" src="previews/${pre}-${k}.webp?v=${v}" alt="Willi, ${n}"></a><b>${n}</b><div><a class="get" href="${F}" download aria-label="Download ${n}">${GET}Download</a></div></div>`}).join('');
-words('reactions','reactions','r',9,REACTIONS);   // raise the number when pictures change
+words('reactions','reactions','r',10,REACTIONS);   // raise the number when pictures change
 words('sports','sports','s',5,SPORTS);
 const V='?v=8';   // raise the number when pose pictures change, so browsers load the new ones
 const POSES={'Point':['point-left','point-right','point-up','point-down'],'Present':['present-left','present-right','ta-da','hold-sign','sign-on-stick'],'Use an edge':['lean-left','lean-right','peek-left-side','peek-right-side','peek-over-top','sit-on-edge'],'React':['thumbs-up','two-thumbs-up','wave','thinking','fist-up','jump-for-joy'],'Stand and move':['hands-on-hips','arms-crossed','shield-ready','run-left','run-right']};
