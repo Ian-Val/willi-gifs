@@ -39,7 +39,7 @@ const G=[['shield-idle','Shield idle'],['wave','Wave'],['walk','Walk'],['clappin
 const $=i=>document.getElementById(i);
 const LINK='<svg viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7.500.5l3-3a5 5 0 0 0-7-7l-1.500 1.500M14 10a5 5 0 0 0-7.500-.5l-3 3a5 5 0 0 0 7 7l1.500-1.500"/></svg>',DONE='<svg viewBox="0 0 24 24"><path d="M5 13l5 5L19 7"/></svg>';
 const GET='<svg viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>';
-const GV='?v=4';   // raise the number when GIFs change, so browsers load the new ones
+const GV='?v=5';   // raise the number when GIFs change, so browsers load the new ones
 $('all').innerHTML=G.map(([k,n])=>`<div class="c"><a href="${k}.gif${GV}"><img src="${k}.gif${GV}" alt="Willi, ${n}"></a><b>${n}</b><div><a class="get" href="${k}.gif${GV}" download="willi-${k}.gif" aria-label="Download ${n}">${GET}Download</a><button data-k="${k}" aria-label="Copy link to ${n}" title="Copy link">${LINK}</button></div></div>`).join('');
 const REACTIONS=['Thank you','No problem','Happy holidays','Congrats','Welcome','Good luck','On my way','Got it','See you soon','Go Warriors','You got this','Let me check','Congrats grad'];
 const SPORTS=['Baseball','Softball','Basketball','Volleyball','Soccer','Field hockey','Lacrosse','Flag football','Golf','Swimming','Cross country','Indoor track','Outdoor track'];
