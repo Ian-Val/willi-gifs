@@ -44,9 +44,9 @@ $('all').innerHTML=G.map(([k,n])=>`<div class="c"><a href="${k}.gif${GV}"><img s
 const REACTIONS=['Happy new year','Thank you','No problem','Happy holidays','Congrats','Welcome','Good luck','On my way','Got it','See you soon','Go Warriors','You got this','Let me check','Congrats grad'];
 const SPORTS=['Baseball','Softball','Basketball','Volleyball','Soccer','Field hockey','Lacrosse','Flag football','Golf','Swimming','Cross country','Indoor track','Outdoor track'];
 const words=(id,dir,pre,v,list)=>$(id).innerHTML=list.map(n=>{const k=n.toLowerCase().replace(/ /g,'-'),F=`${dir}/willi-${k}.png?v=${v}`;return `<div class="c"><a href="${F}"><img loading="lazy" src="previews/${pre}-${k}.webp?v=${v}" alt="Willi, ${n}"></a><b>${n}</b><div><a class="get" href="${F}" download aria-label="Download ${n}">${GET}Download</a></div></div>`}).join('');
-words('reactions','reactions','r',12,REACTIONS);   // raise the number when pictures change
-words('sports','sports','s',6,SPORTS);
-const V='?v=9';   // raise the number when pose pictures change, so browsers load the new ones
+words('reactions','reactions','r',13,REACTIONS);   // raise the number when pictures change
+words('sports','sports','s',7,SPORTS);
+const V='?v=10';   // raise the number when pose pictures change, so browsers load the new ones
 const POSES={'Point':['point-left','point-right','point-up','point-down'],'Present':['present-left','present-right','ta-da','hold-sign','sign-on-stick'],'Use an edge':['lean-left','lean-right','peek-left-side','peek-right-side','peek-over-top','sit-on-edge'],'React':['thumbs-up','two-thumbs-up','wave','thinking','fist-up','jump-for-joy'],'Stand and move':['hands-on-hips','arms-crossed','shield-ready','run-left','run-right']};
 $('poses').innerHTML=Object.entries(POSES).map(([h,l])=>`<h3>${h}</h3><div class="g">`+l.map(k=>{const n=k==='ta-da'?'Ta-da':k[0].toUpperCase()+k.slice(1).replace(/-/g,' '),S=`poses/sticker/willi-${k}-sticker.png${V}`,C=`poses/clear/willi-${k}.png${V}`;
   return `<div class="c"><a href="${S}"><img loading="lazy" src="previews/${k}.webp${V}" alt="Willi, ${n}"></a><b>${n}</b><div class="two"><a class="get" href="${S}" download aria-label="Download ${n} with white outline">${GET}White outline</a><a class="get" href="${C}" download aria-label="Download ${n} without outline">${GET}No outline</a></div></div>`}).join('')+'</div>').join('');
